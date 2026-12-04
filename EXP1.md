@@ -9,7 +9,7 @@ Reinicirar tudo incluindo o switch : /system reset-configuration
 2. Configurar a interface if_e1 do tuxY3 e do tuxY4 com ifconfig:
     Nos dois : 
         sudo ifconfig if_e1 up
-        sudo ifconfig if_e1 172.16.100.(1 ou 254)/24
+        sudo ifconfig if_e1 172.16.10(0 ou 1).(1 ou 254)/24
 
     
 3. Anotar os endereços IP e MAC das interfaces de rede :
@@ -46,3 +46,11 @@ Reinicirar tudo incluindo o switch : /system reset-configuration
 10. Guardar o registo e analisá-lo em casa
 
 
+### Questões:
+» O que são os pacotes ARP e para que servem?
+» Quais são os endereços MAC e IP dos pacotes ARP e porquê?
+» Que pacotes são gerados pelo comando ping?
+» Quais são os endereços MAC e IP dos pacotes de ping?
+» Como determinar se uma trama Ethernet recebida é ARP, IP ou ICMP?
+» Como determinar o comprimento de uma trama recebida?
+» O que é a interface de loopback e qual é a sua importância?
