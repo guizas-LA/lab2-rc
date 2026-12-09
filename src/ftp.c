@@ -23,7 +23,7 @@ int read_reply(FILE *ctrl, char *last, size_t last_size) {
     while (fgets(line, sizeof(line), ctrl) != NULL) {
         printf("< %s", line);
 
-        int starts_with_code = strlen(line) >= 4 && isdigit((unsigned char)line[0]) && isdigit((unsigned char)line[1]) && sdigit((unsigned char)line[2]);
+        int starts_with_code = strlen(line) >= 4 && isdigit((unsigned char)line[0]) && isdigit((unsigned char)line[1]) && isdigit((unsigned char)line[2]);
         if (!starts_with_code) continue;             /* linha intermédia */
 
         int this_code = (line[0] - '0') * 100 + (line[1] - '0') * 10 + (line[2] - '0');
