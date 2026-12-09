@@ -1,7 +1,5 @@
 /**
  * Adaptado de getip.c (FEUP), exemplo de obtenção do IP a partir do nome.
- * Diferenças: o nome vem do URL (e não de argv[1]), o IP é guardado em u->ip
- * em vez de ser só impresso e, em caso de erro, devolve -1 em vez de exit(-1).
  */
 
 #include "getip.h"

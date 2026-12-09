@@ -1,3 +1,8 @@
+/**
+ * Adaptado de clientTCP.c (C)2000-2021 FEUP.
+ * É chamada duas vezes: ligação de controlo (porta 21) e ligação de dados (PASV).
+ */
+
 #include "clientTCP.h"
 
 #include <stdio.h>
