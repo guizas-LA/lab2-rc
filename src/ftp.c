@@ -1,20 +1,16 @@
 /*
- * Ligação de controlo FTP (RFC 959): envio de comandos, leitura de respostas
- * (incluindo multilinha) e modo passivo.
+ * Ligação de controlo FTP - envio de comandos, leitura de respostas.
  */
 
 #include "headers/ftp.h"
-#include "headers/clientTCP.h"
-
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
 #include <unistd.h>
-#include <netinet/in.h>
 
 /*
- *   linha única:  "230 Login successful.\r\n"
- *   multilinha:   "220-texto\r\n" ... "220 texto\r\n"
+ *   linha única - "230 Login successful.\r\n"
+ *   várias - "220-texto\r\n" ... "220 texto\r\n"
  */
 int read_reply(FILE *ctrl, char *last, size_t last_size) {
     char line[LINE_MAX_];
@@ -23,13 +19,13 @@ int read_reply(FILE *ctrl, char *last, size_t last_size) {
     while (fgets(line, sizeof(line), ctrl) != NULL) {
         printf("< %s", line);
 
-        int starts_with_code = strlen(line) >= 4 && isdigit((unsigned char)line[0]) && isdigit((unsigned char)line[1]) && isdigit((unsigned char)line[2]);
-        if (!starts_with_code) continue;             /* linha intermédia */
+        int starts_with_code = strlen(line) >= 4 && isdigit((unsigned char)line[0]) && isdigit((unsigned char)line[1]) && isdigit((unsigned char)line[2]); 
+        if (!starts_with_code) continue;             
 
         int this_code = (line[0] - '0') * 100 + (line[1] - '0') * 10 + (line[2] - '0');
         if (code == -1) code = this_code;
-
-        if (this_code == code && line[3] == ' ') {   /* última linha da resposta */
+        /* última linha da resposta */
+        if (this_code == code && line[3] == ' ') {   
             if (last) {
                 strncpy(last, line, last_size - 1);
                 last[last_size - 1] = '\0';
@@ -70,24 +66,4 @@ int parse_pasv(const char *reply, char *ip, int *port) {
     sprintf(ip, "%d.%d.%d.%d", h1, h2, h3, h4);
     *port = p1 * 256 + p2;
     return 0;
-}
-
-int pasv_and_retr(int ctrl_fd, FILE *ctrl, const char *path, int *data_fd, char *reply, size_t reply_size) {
-    char data_ip[INET_ADDRSTRLEN + 4];
-    int data_port;
-
-    if (command(ctrl_fd, ctrl, "PASV", NULL, reply, reply_size) != 227 ||
-        parse_pasv(reply, data_ip, &data_port) < 0)
-        return -2;
-    printf("   ligação de dados: %s:%d\n", data_ip, data_port);
-
-    *data_fd = connect_to(data_ip, data_port);
-    if (*data_fd < 0) return -3;
-
-    int code = command(ctrl_fd, ctrl, "RETR", path, reply, reply_size);
-    if (code != 150 && code != 125) {
-        close(*data_fd);
-        *data_fd = -1;
-    }
-    return code;
 }

@@ -1,31 +1,10 @@
 /*
- * Parsing do URL (RFC 1738):
- *     ftp://[<user>:<password>@]<host>[:<port>]/<url-path>
+ * Parsing do URL (RFC 1738) - ftp://[<user>:<password>@]<host>/<url-path>
  */
 
 #include "headers/url.h"
-
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
-
-/* RFC 1738: caracteres reservados vêm codificados como %XX (ex.: "%40" = '@') */
-static void url_decode(char *s) {
-    char *r = s, *w = s;
-    while (*r) {
-        if (r[0] == '%' && isxdigit((unsigned char)r[1]) && isxdigit((unsigned char)r[2])) {
-            char hex[3] = { r[1], r[2], '\0' };
-            *w++ = (char)strtol(hex, NULL, 16);
-            r += 3;
-        } 
-        
-        else {
-            *w++ = *r++;
-        }
-    }
-    *w = '\0';
-}
 
 static void copy_range(char *dst, size_t dst_size, const char *start, const char *end) {
     size_t len = (size_t)(end - start);
@@ -37,13 +16,14 @@ static void copy_range(char *dst, size_t dst_size, const char *start, const char
 int parse_url(const char *input, struct url *u) {
     const char *prefix = "ftp://";
     memset(u, 0, sizeof(*u));
-    u->port = FTP_PORT;
 
     if (strncmp(input, prefix, strlen(prefix)) != 0) return -1;
-
-    const char *auth = input + strlen(prefix);      /* início de [user:pass@]host[:port] */
+    
+    /* início de [user:pass@]host */
+    const char *auth = input + strlen(prefix);      
     const char *slash = strchr(auth, '/');
-    if (slash == NULL) return -1;                    /* falta o caminho */
+    /* falta o caminho */
+    if (slash == NULL) return -1;                    
 
     /* último '@' antes da '/' separa credenciais do host */
     const char *at = NULL;
@@ -70,30 +50,15 @@ int parse_url(const char *input, struct url *u) {
         strcpy(u->pass, "anonymous@");
     }
 
-    /* host[:port] */
-    const char *colon = memchr(host_start, ':', (size_t)(slash - host_start));
-    if (colon != NULL) {
-        copy_range(u->host, sizeof(u->host), host_start, colon);
-        u->port = atoi(colon + 1);
-        if (u->port <= 0 || u->port > 65535) return -1;
-    } 
-    
-    else {
-        copy_range(u->host, sizeof(u->host), host_start, slash);
-    }
-    
+    copy_range(u->host, sizeof(u->host), host_start, slash);
     if (u->host[0] == '\0') return -1;
 
     /* caminho e nome do ficheiro */
-    strncpy(u->path, slash + 1, sizeof(u->path) - 1);
-    url_decode(u->user);
-    url_decode(u->pass);
-    url_decode(u->path);
-    if (u->path[0] == '\0') return -1;
+    strncpy(u->path, slash, sizeof(u->path) - 1);
 
-    const char *last = strrchr(u->path, '/');
-    snprintf(u->filename, sizeof(u->filename), "%s", last ? last + 1 : u->path);
-    if (u->filename[0] == '\0') return -1;          /* o caminho é uma diretoria */
+    snprintf(u->filename, sizeof(u->filename), "%s", strrchr(u->path, '/') + 1);
+    /*caso caminho seja um diretório */
+    if (u->filename[0] == '\0') return -1;          
 
     return 0;
 }

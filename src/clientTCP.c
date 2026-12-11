@@ -1,9 +1,8 @@
-/**
- * Adaptado de clientTCP.c (C)2000-2021 FEUP.
+/*
+ * Adaptado de clientTCP.c.
  */
 
 #include "headers/clientTCP.h"
-
 #include <stdio.h>
 #include <strings.h>
 #include <unistd.h>

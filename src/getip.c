@@ -1,9 +1,8 @@
-/**
- * Adaptado de getip.c (FEUP), exemplo de obtenção do IP a partir do nome.
+/*
+ * Adaptado de getip.c , obter d IP a partir do nome.
  */
 
 #include "headers/getip.h"
-
 #include <stdio.h>
 #include <string.h>
 #include <netdb.h>
