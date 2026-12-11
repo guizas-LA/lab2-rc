@@ -3,8 +3,8 @@
  * (incluindo multilinha) e modo passivo.
  */
 
-#include "ftp.h"
-#include "clientTCP.h"
+#include "headers/ftp.h"
+#include "headers/clientTCP.h"
 
 #include <stdio.h>
 #include <string.h>

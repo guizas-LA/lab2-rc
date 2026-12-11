@@ -11,10 +11,10 @@
 #include <stdio.h>
 #include <unistd.h>
 
-#include "url.h"
-#include "getip.h"
-#include "clientTCP.h"
-#include "ftp.h"
+#include "headers/url.h"
+#include "headers/getip.h"
+#include "headers/clientTCP.h"
+#include "headers/ftp.h"
 
 #define BUF_SIZE 4096
 
