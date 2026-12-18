@@ -6,7 +6,7 @@
 #include "headers/getip.h"
 #include <stdio.h>
 #include <string.h>
-#include <netdb.h>            /
+#include <netdb.h>            
 #include <netinet/in.h>       
 #include <arpa/inet.h>        
 
